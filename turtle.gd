@@ -81,25 +81,19 @@ func _on_set_pen(req: RosMsg, res: RosMsg):
 	return true
 
 func _on_teleport_absolute(req: RosMsg, res: RosMsg):
-	call_deferred("_do_teleport_absolute", req.x, req.y, req.theta)
-	return true
-
-func _do_teleport_absolute(x: float, y: float, theta: float):
-	position = Vector2(x * 50.0, 500.0 - y * 50.0)
-	rotation = theta
+	position = Vector2(req.x * 50.0, 500.0 - req.y * 50.0)
+	rotation = req.theta
 	if is_pen_down and line_node:
 		line_node.add_point(position)
+	return true
 
 func _on_teleport_relative(req: RosMsg, res: RosMsg):
-	call_deferred("_do_teleport_relative", req.linear, req.angular)
-	return true
-
-func _do_teleport_relative(linear: float, angular: float):
-	rotation += angular
+	rotation += req.angular
 	var direction = Vector2.RIGHT.rotated(rotation)
-	position += direction * linear * 50.0
+	position += direction * req.linear * 50.0
 	if is_pen_down and line_node:
 		line_node.add_point(position)
+	return true
 
 func clear_lines():
 	if line_node:
