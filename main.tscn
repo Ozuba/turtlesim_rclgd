@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://main"]
+
+[ext_resource type="Script" uid="uid://crap48e01760k" path="res://world.gd" id="1_world"]
+
+[node name="World" type="Node2D" unique_id=929668531]
+script = ExtResource("1_world")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1370050258]
+offset_right = 500.0
+offset_bottom = 500.0
+color = Color(0.270588, 0.301961, 0.635294, 1)

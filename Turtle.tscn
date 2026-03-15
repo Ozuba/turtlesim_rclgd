@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://turtle"]
+
+[ext_resource type="Script" path="res://turtle.gd" id="1_turtle"]
+[ext_resource type="Texture2D" uid="uid://tex1" path="res://assets/images/turtle.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 16.0
+
+[node name="Turtle" type="CharacterBody2D"]
+script = ExtResource("1_turtle")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")

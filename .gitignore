@@ -1,0 +1,25 @@
+# Godot 4 specific ignores
+.godot/
+*.translation
+*.gdignore
+*.import
+
+# ROS 2 workspaces
+build/
+install/
+log/
+
+# IDEs and Tools
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Exported binaries if any
+export/
+*.apk
+*.aab
+*.exe
+*.dmg
+*.AppImage

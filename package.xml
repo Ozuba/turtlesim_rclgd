@@ -1,0 +1,12 @@
+<package format="3">
+  <name>turtlesim_rclgd</name>
+  <version>0.1.0</version>
+  <maintainer email="ozuba@example.com">Ozuba</maintainer>
+  <license>BSD</license>
+  <description>GODOT implementation of turtlesim</description>
+
+  <buildtool_depend>rclgd</buildtool_depend>  
+  <export>
+    <build_type>rclgd</build_type>
+  </export>
+</package>
